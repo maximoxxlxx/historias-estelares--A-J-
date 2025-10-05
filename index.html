@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌠 Cuento Estelar con Audio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>🌌 Star stories</h1>
+
+  <!-- 🔊 Reproductor de audio -->
+  <div class="audio-player">
+    <h2>🎧 Escucha el cuento</h2>
+    <audio controls>
+      <source src="utils/paola_cuento_ingles_1_.mp3" type="audio/mpeg" />
+      Tu navegador no soporta el audio.
+    </audio>
+  </div>
+
+  <!-- 📖 Carrusel de texto -->
+  <div class="carousel-container">
+    <div class="carousel" id="carousel">
+      <div class="slide active">
+         <img src="utils/1.png" alt="Imagen del cuento" class="slide-img" />
+        <!-- <h3>Página 1</h3>
+        <p>Había una vez, en una galaxia muy lejana, un niño que soñaba con viajar entre las estrellas...</p> -->
+      </div>
+      <div class="slide">
+        <img src="utils/2.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+      <div class="slide">
+       <img src="utils/3.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+      <div class="slide">
+       <img src="utils/4.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+<div class="slide">
+        <img src="utils/5.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+      <div class="slide">
+       <img src="utils/6.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+      <div class="slide">
+        <img src="utils/7.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+      <div class="slide">
+        <img src="utils/8.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+      <div class="slide">
+        <img src="utils/9.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+      <div class="slide">
+        <img src="utils/10.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+      <div class="slide">
+       <img src="utils/11.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+      <div class="slide">
+        <img src="utils/12.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+      <div class="slide">
+        <img src="utils/13.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+      <div class="slide">
+        <img src="utils/14.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+      <div class="slide">
+        <img src="utils/15.png" alt="Imagen del cuento" class="slide-img" />
+      </div>
+
+      </div>
+
+    </div>
+
+    <!-- Botones de navegación -->
+    <div class="controls">
+      <button onclick="prevSlide()">⏪ Anterior</button>
+      <button onclick="nextSlide()">Siguiente ⏩</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    // Swipe para móviles
+    let touchStartX = 0;
+    document.getElementById('carousel').addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    document.getElementById('carousel').addEventListener('touchend', e => {
+      const deltaX = e.changedTouches[0].screenX - touchStartX;
+      if (deltaX > 50) prevSlide();
+      else if (deltaX < -50) nextSlide();
+    });
+  </script>
+</body>
+</html>
